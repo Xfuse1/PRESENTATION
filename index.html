@@ -154,7 +154,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      padding: 90px 4rem 100px 4rem;
+      padding: 72px 3rem 82px 3rem;
       opacity: 0;
       visibility: hidden;
       transform: scale(0.97) translateY(20px);
@@ -165,6 +165,8 @@
       max-width: 1400px;
       margin: 0 auto;
       right: 0;
+      overflow-y: auto;
+      box-sizing: border-box;
     }
 
     .slide.active {
@@ -758,6 +760,20 @@
       .media-image-wrapper { max-width: 100% !important; }
     }
 
+    @media (max-height: 850px) {
+      .slide { padding: 68px 2.5rem 78px 2.5rem; }
+      .section-header { margin-bottom: 1.2rem; }
+      .slide-title { font-size: 1.8rem; }
+      .hero-title { font-size: 2.6rem; margin-bottom: 0.8rem; }
+      .hero-subtitle { font-size: 1.15rem; margin-bottom: 1.2rem; }
+      .card { padding: 1.4rem; }
+      .cards-grid { gap: 1rem; }
+      .hero-image-wrapper img { max-height: 380px !important; }
+      .slide-media img { max-height: 360px !important; }
+      .video-container { min-height: 200px !important; }
+      .video-container video { max-height: 240px !important; }
+    }
+
     /* Image Zoom Icon & Fullscreen Lightbox Modal */
     .zoom-btn {
       position: absolute;
@@ -905,7 +921,7 @@
         </div>
         <div class="hero-media" style="display: flex; justify-content: center; align-items: center;">
           <div class="hero-image-wrapper" style="width: fit-content; max-width: 100%; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 2px solid rgba(27, 122, 75, 0.15);">
-            <img src="https://cdn.phototourl.com/free/2026-08-19-67580ba9-74a4-426a-806e-914d54245769.jpg" alt="غلاف مشروع محلك" style="display: block; max-height: 520px; width: auto; height: auto;" />
+            <img src="https://cdn.phototourl.com/free/2026-08-19-67580ba9-74a4-426a-806e-914d54245769.jpg" alt="غلاف مشروع محلك" style="display: block; max-height: 420px; width: auto; height: auto;" />
           </div>
         </div>
       </div>
@@ -1148,8 +1164,8 @@
           </h3>
           <p class="card-text" style="margin-bottom: 1.2rem;">منح المشتري تجربة التجول داخل المحل المصنعة افتراضياً ورؤية الأرفف والمنتجات وكأنه متواجد بنفسه.</p>
           <!-- 3D STORE SIMULATION DEMO VIDEO -->
-          <div class="video-container" style="flex: 1; min-height: 280px; width: 100%; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border); background: #000; box-shadow: var(--shadow-sm); position: relative;">
-            <video controls loop playsinline style="width: 100%; height: 100%; max-height: 340px; object-fit: contain; display: block; margin: 0 auto;">
+          <div class="video-container" style="flex: 1; min-height: 200px; width: 100%; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border); background: #000; box-shadow: var(--shadow-sm); position: relative;">
+            <video controls loop playsinline style="width: 100%; height: 100%; max-height: 250px; object-fit: contain; display: block; margin: 0 auto;">
               <source src="https://www.image2url.com/r2/default/videos/1787060262276-9bbc49fa-6d38-4948-875b-1a5a43aa5531.mp4" type="video/mp4">
               متصفحك لا يدعم تشغيل الفيديو.
             </video>
