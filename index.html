@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشروع محلك | Mahalak Pitch Deck</title>
+  
+  <!-- Google Fonts: Tajawal & Cairo for Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Brand Color Palette */
+      --primary: #1B7A4B;
+      --primary-light: #249C60;
+      --primary-dark: #135835;
+      --accent: #D4A843;
+      --accent-light: #F0C96B;
+      --accent-bg: rgba(212, 168, 67, 0.12);
+      --bg: #FBF8F1;
+      --text: #2D2315;
+      --text-muted: #635440;
+      --card-bg: #FFFFFF;
+      --card-border: rgba(27, 122, 75, 0.12);
+      --shadow-sm: 0 4px 12px rgba(45, 35, 21, 0.04);
+      --shadow-md: 0 10px 30px -5px rgba(45, 35, 21, 0.08), 0 4px 12px -2px rgba(45, 35, 21, 0.04);
+      --shadow-lg: 0 20px 40px -10px rgba(27, 122, 75, 0.15);
+      
+      --font-heading: 'Cairo', 'Tajawal', sans-serif;
+      --font-body: 'Tajawal', 'Cairo', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header Thin Gradient Bar (Top of Container) */
+    .top-gradient-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--primary-light) 100%);
+      z-index: 1000;
+    }
+
+    /* Top Presentation Bar */
+    .header-nav {
+      position: fixed;
+      top: 6px;
+      left: 0;
+      right: 0;
+      height: 64px;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(251, 248, 241, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(27, 122, 75, 0.08);
+      z-index: 900;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(27, 122, 75, 0.25);
+    }
+
+    .slide-title-indicator {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-icon {
+      background: rgba(27, 122, 75, 0.06);
+      border: 1px solid rgba(27, 122, 75, 0.12);
+      color: var(--primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-icon:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Deck Viewport & Slides Container */
+    .deck-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 90px 4rem 100px 4rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.97) translateY(20px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease, visibility 0.5s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      right: 0;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+      z-index: 10;
+    }
+
+    /* Common Components */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-bg);
+      color: #9E7920;
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 2rem;
+    }
+
+    .header-badge-icon {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(27, 122, 75, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .header-badge-icon.warning {
+      background: linear-gradient(135deg, #D9534F 0%, #B52B27 100%);
+      box-shadow: 0 4px 14px rgba(217, 83, 79, 0.25);
+    }
+
+    .card-title-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(27, 122, 75, 0.08);
+      border: 1px solid rgba(27, 122, 75, 0.15);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title-icon.warning {
+      background: rgba(217, 83, 79, 0.1);
+      border-color: rgba(217, 83, 79, 0.2);
+      color: #D9534F;
+    }
+
+    .card.accent-card .card-title-icon {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    .bullet-icon.negative {
+      background: rgba(217, 83, 79, 0.12);
+      color: #D9534F;
+    }
+
+    .bullet-icon.positive {
+      background: rgba(27, 122, 75, 0.12);
+      color: var(--primary);
+    }
+
+    .bullet-icon.accent {
+      background: var(--accent);
+      color: var(--text);
+    }
+
+    .slide-title {
+      font-family: var(--font-heading);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .slide-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 900px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* Generic Grid & Card Styles */
+    .cards-grid {
+      display: grid;
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(27, 122, 75, 0.3);
+    }
+
+    .card.accent-card {
+      background: linear-gradient(135deg, #1B7A4B 0%, #135835 100%);
+      color: white;
+      border: 1px solid var(--accent);
+    }
+
+    .card.accent-card .card-title,
+    .card.accent-card .card-text {
+      color: white;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-text {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Numbered / Stat Cards */
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Bullet List Component */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .bullet-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(27, 122, 75, 0.12);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* Custom Media Placeholder Styling */
+    .media-placeholder {
+      border: 2px dashed var(--accent);
+      background: rgba(212, 168, 67, 0.05);
+      border-radius: var(--radius-md);
+      padding: 2.2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      min-height: 270px;
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+      width: 100%;
+    }
+
+    .media-placeholder:hover {
+      background: rgba(212, 168, 67, 0.1);
+      border-color: var(--primary);
+    }
+
+    .placeholder-icon {
+      font-size: 2.8rem;
+      color: var(--accent);
+    }
+
+    .placeholder-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      max-width: 85%;
+      line-height: 1.5;
+    }
+
+    .placeholder-tag {
+      font-size: 0.8rem;
+      background: rgba(27, 122, 75, 0.1);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+    }
+
+    /* Highlight Banner / Callout */
+    .callout-banner {
+      background: linear-gradient(135deg, rgba(27, 122, 75, 0.08) 0%, rgba(212, 168, 67, 0.12) 100%);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* SLIDE 1: Hero Custom Layout */
+    .slide-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-footer {
+      padding-top: 1.5rem;
+      border-top: 2px solid rgba(27, 122, 75, 0.1);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* SLIDE 5: 4-Step Flow RTL */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: white;
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 900;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 4px 12px rgba(27, 122, 75, 0.3);
+    }
+
+    /* SLIDE 9: Large Proof Box */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .large-proof-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--accent);
+    }
+
+    .proof-big-num {
+      font-family: var(--font-heading);
+      font-size: 6rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .proof-label {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    /* SLIDE 11: Equity Offer Layout */
+    .offer-hero-box {
+      background: rgba(212, 168, 67, 0.12);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* SLIDE 12: Closing */
+    .closing-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .closing-badge-icon {
+      width: 90px;
+      height: 90px;
+      background: var(--primary);
+      color: white;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 30px rgba(27, 122, 75, 0.3);
+    }
+
+    .pill-button {
+      background: var(--primary);
+      color: white;
+      padding: 12px 32px;
+      border-radius: var(--radius-full);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2.5rem;
+      box-shadow: 0 6px 20px rgba(27, 122, 75, 0.3);
+      border: 1px solid var(--accent);
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(251, 248, 241, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(27, 122, 75, 0.08);
+      z-index: 900;
+    }
+
+    .slide-counter {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+
+    }
+
+    .slide-counter span {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .pagination-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(27, 122, 75, 0.2);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .dot:hover {
+      background: var(--primary-light);
+    }
+
+    .dot.active {
+      width: 28px;
+      border-radius: 10px;
+      background: var(--primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 12px rgba(27, 122, 75, 0.2);
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Progress Bar */
+    .progress-bar-container {
+      position: fixed;
+      bottom: 76px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(27, 122, 75, 0.08);
+      z-index: 901;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 8.33%;
+      transition: width 0.4s ease;
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 1024px) {
+      .slide { padding: 80px 2rem 90px 2rem; }
+      .slide-hero { grid-template-columns: 1fr; gap: 2rem; }
+      .grid-4, .solution-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .proof-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.6rem; }
+      .slide-title { font-size: 1.8rem; }
+    }
+
+    @media (max-width: 768px) {
+      .header-nav { padding: 0 1rem; height: 56px; }
+      .brand-logo { font-size: 1.05rem; gap: 8px; }
+      .brand-icon { width: 32px; height: 32px; font-size: 0.9rem; }
+      #headerSlideTitle { display: none; }
+      .slide { padding: 66px 1rem 76px 1rem; overflow-y: auto; }
+      .slide-body { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+      .cards-grid, .grid-2, .grid-3, .grid-4, .solution-grid, .proof-grid { grid-template-columns: 1fr !important; }
+      .hero-title { font-size: 2.2rem; }
+      .hero-subtitle { font-size: 1.1rem; }
+      .slide-title { font-size: 1.4rem; }
+      .bottom-nav { padding: 0 0.8rem; height: 60px; }
+      .btn-nav { padding: 8px 14px; font-size: 0.85rem; }
+      .slide-counter { font-size: 0.9rem; }
+      .pagination-dots { display: none; }
+      .progress-bar-container { bottom: 60px; }
+      .media-image-wrapper { max-width: 100% !important; }
+    }
+
+    /* Image Zoom Icon & Fullscreen Lightbox Modal */
+    .zoom-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 38px;
+      height: 38px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .zoom-btn:hover {
+      opacity: 1;
+      transform: scale(1.15);
+      background: var(--primary);
+      border-color: var(--accent);
+    }
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .lightbox-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 95vw;
+      max-height: 90vh;
+    }
+    .lightbox-modal img {
+      max-width: 90vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      transform: scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lightbox-modal.active img {
+      transform: scale(1);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 2010;
+    }
+    .lightbox-close:hover {
+      background: #D9534F;
+      transform: scale(1.1);
+      border-color: transparent;
+    }
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: #FBF8F1;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Gradient Line -->
+  <div class="top-gradient-bar"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="header-nav">
+    <div class="brand-logo">
+      <div class="brand-icon">م</div>
+      <span>محلك | Mahalak</span>
+    </div>
+    <div class="slide-title-indicator" id="headerSlideTitle">فرصة استثمارية استثنائية وجاهزة للتوسع</div>
+    <div class="nav-actions">
+      <button class="btn-icon" id="fullscreenBtn" title="ملء الشاشة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Deck Slides Main Container -->
+  <main class="deck-container" id="deckContainer">
+
+    <!-- SLIDE 1 — Title -->
+    <section class="slide active" id="slide-1" data-title="مشروع محلك | Mahalak">
+      <div class="slide-hero">
+        <div class="hero-content">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem;">
+            <div class="slide-badge" style="margin-bottom: 0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 6px;"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-3.05 11a22.35 22.35 0 0 1-3.95 2z"/><path d="M9 20l-4 4"/><path d="M14 4l4-4"/></svg>
+              فرصة استثمارية استثنائية وجاهزة للتوسع
+            </div>
+            <div class="slide-badge" style="background: rgba(27, 122, 75, 0.1); color: var(--primary); border-color: rgba(27, 122, 75, 0.3); margin-bottom: 0;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
+              المنصة شغالة الآن
+            </div>
+          </div>
+          <h1 class="hero-title">مشروع محلك | Mahalak</h1>
+          <p class="hero-subtitle">منظومة التجارة المحلية الذكية والمتكاملة – عرض شامل وشفاف للجاهزية التشغيلية وفرصة النمو</p>
+          <p style="font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin-top: -1rem; margin-bottom: 1.5rem; line-height: 1.6;">
+            مش مجرد تطبيق توصيل - سوق حي كامل بتجربة تسوق افتراضية حقيقية
+          </p>
+        </div>
+        <div class="hero-media" style="display: flex; justify-content: center; align-items: center;">
+          <div class="hero-image-wrapper" style="width: fit-content; max-width: 100%; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 2px solid rgba(27, 122, 75, 0.15);">
+            <img src="https://cdn.phototourl.com/free/2026-08-19-67580ba9-74a4-426a-806e-914d54245769.jpg" alt="غلاف مشروع محلك" style="display: block; max-height: 520px; width: auto; height: auto;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 — Core Idea -->
+    <section class="slide" id="slide-2" data-title="الفكرة المحورية">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        </div>
+        <h2 class="slide-title">الفكرة المحورية لمشروع محلك</h2>
+      </div>
+      <div class="slide-body" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center;">
+        <div class="cards-grid" style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </span>
+              التعريف بالمشروع
+            </h3>
+            <p class="card-text">محلك هي منظومة رقمية محلية متكاملة تربط المتاجر القريبة بالمشترين والمندوبين في بيئة تفاعلية واحدة، مع تقديم نظام كاشير <span dir="ltr">(POS)</span> ذكي وميزات تسوق متطورة.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l3 12"/><path d="M13 3l3 6-3 12"/><path d="M2 9h20"/></svg>
+              </span>
+              القيمة الأساسية
+            </h3>
+            <p class="card-text">رقمنة التجارة التقليدية وتمكين التجار المحليين من إدارة مبيعاتهم المباشرة والإلكترونية في وقت واحد، مع منح العميل تجربة استكشاف واقعية وذكية للغاية.</p>
+          </div>
+        </div>
+        <div class="slide-media" style="display: flex; justify-content: center; align-items: center;">
+          <div class="media-image-wrapper" style="width: 100%; max-width: 380px; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--card-border);">
+            <img src="https://i.postimg.cc/CMQY2cf2/rbt.png" alt="محلك - العلاقة بين التجار والمشترين والمناديب" style="display: block; width: 100%; height: auto; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 — Mahalak by the Numbers -->
+    <section class="slide" id="slide-3" data-title="محلك بالأرقام">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        </div>
+        <h2 class="slide-title">محلك بالأرقام</h2>
+      </div>
+      <div class="cards-grid grid-4" style="margin-bottom: 2rem;">
+        <div class="stat-card">
+          <div class="stat-number">25</div>
+          <div class="stat-label">متجر نشط على المنصة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">800+</div>
+          <div class="stat-label">منتج مُدرج ومتاح للبيع</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">14</div>
+          <div class="stat-label">قطاع تجاري متنوع</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">جاهزية برمجية كاملة</div>
+        </div>
+      </div>
+      <div class="callout-banner">
+        منظومة متكاملة وجاهزة للتشغيل الفعلي، وليست نموذجاً أولياً أو فكرة تحت الاختبار.
+      </div>
+    </section>
+
+    <!-- SLIDE 4 — Market Gap -->
+    <section class="slide" id="slide-4" data-title="الفجوة الحالية في السوق">
+      <div class="section-header">
+        <div class="header-badge-icon warning">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h2 class="slide-title">الفجوة الحالية في سوق التجارة المحلية</h2>
+      </div>
+      <div class="cards-grid grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3 class="card-title">
+            <span class="card-title-icon warning">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </span>
+            معاناة المشترين
+          </h3>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-icon negative">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </span>
+              <div><strong>صعوبة البحث:</strong> البحث التقليدي بالكلمات يفتقد لدقة العثور على المنتجات المحلية القريبة</div>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-icon negative">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </span>
+              <div><strong>تجربة جامدة:</strong> تطبيقات التسوق الحالية تعرض قوائم تقليدية لا تعكس روح المتجر الفعلي</div>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-icon negative">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </span>
+              <div><strong>تأخر التوصيل:</strong> غياب الاعتماد على المندوب المحلي القريب لتوصيل سريع</div>
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">
+            <span class="card-title-icon warning">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2v0a2 2 0 0 1-2-2V7"/><path d="M18 7v3a2 2 0 0 1-2 2v0a2 2 0 0 1-2-2V7"/><path d="M14 7v3a2 2 0 0 1-2 2v0a2 2 0 0 1-2-2V7"/><path d="M10 7v3a2 2 0 0 1-2 2v0a2 2 0 0 1-2-2V7"/><path d="M6 7v3a2 2 0 0 1-2 2v0a2 2 0 0 1-2-2V7"/></svg>
+            </span>
+            تحديات التجار
+          </h3>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-icon negative">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </span>
+              <div><strong>تشتت المخزون:</strong> صعوبة الربط بين مبيعات المحل المباشرة والمبيعات الإلكترونية</div>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-icon negative">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </span>
+              <div><strong>ارتفاع التكاليف:</strong> غلاء أنظمة الكاشير المتميزة وصعوبة بناء تطبيق خاص لكل متجر</div>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-icon negative">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </span>
+              <div><strong>ضعف التواجد:</strong> صعوبة وصول الزبائن القريبين لمنتجات المتجر بشكل لحظي</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout-banner">
+        سوق التجارة المحلية غير المُرقمنة يمثل فرصة نمو حقيقية، ومنصة محلك هي الحل الجاهز لالتقاط هذه الفرصة قبل دخول منافسين جدد.
+      </div>
+    </section>
+
+    <!-- SLIDE 5 — The Solution -->
+    <section class="slide" id="slide-5" data-title="المنظومة الرباعية">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h2 class="slide-title">الحل: منظومة رباعية الأطراف في بيئة واحدة</h2>
+      </div>
+      <div class="solution-grid">
+        <!-- 1. المشتري -->
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            المشتري
+          </h3>
+          <p class="card-text">تطبيق سلس لتصفح المتاجر القريبة، استكشاف المنتجات، والطلب المباشر بتجربة ذكية.</p>
+        </div>
+        <!-- 2. التاجر -->
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+            </span>
+            التاجر
+          </h3>
+          <p class="card-text">تطبيق ونظام كاشير <span dir="ltr">(POS)</span> لإدارة المبيعات والمنتجات والتزامن اللحظي للمخزون.</p>
+        </div>
+        <!-- 3. المندوب -->
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </span>
+            المندوب
+          </h3>
+          <p class="card-text">تطبيق للمندوب المحلي لتلقي طلبات التوصيل وإدارتها بالمسارات الأنسب.</p>
+        </div>
+        <!-- 4. الإدارة -->
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            الإدارة
+          </h3>
+          <p class="card-text">لوحة تحكم مركزية لمتابعة العمليات، التقارير، العمولات، والتحليلات الحية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 — Differentiation & Innovation -->
+    <section class="slide" id="slide-6" data-title="التفرد والابتكار التقني">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3z"/></svg>
+        </div>
+        <h2 class="slide-title">نقاط التفرد والابتكار التقني</h2>
+      </div>
+      <div class="cards-grid grid-2">
+        <div class="card" style="display: flex; flex-direction: column;">
+          <div class="slide-badge" style="margin-bottom: 0.8rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px;"><rect width="18" height="12" x="3" y="6" rx="2"/><path d="M9 11h.01"/><path d="M15 11h.01"/><path d="M12 2v4"/></svg>
+            ذكاء اصطناعي
+          </div>
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="6" rx="2"/><path d="M9 11h.01"/><path d="M15 11h.01"/><path d="M12 2v4"/></svg>
+            </span>
+            البحث الذكي بالـ AI
+          </h3>
+          <p class="card-text" style="margin-bottom: 1.2rem;">فهم استعلامات العميل الدقيقة واقتراح أفضل المنتجات من المحلات المجاورة بناءً على التفضيلات والسياق.</p>
+          <div class="video-container" style="flex: 1; min-height: 280px; width: 100%; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border); background: #000; box-shadow: var(--shadow-sm); position: relative;">
+            <video controls loop playsinline style="width: 100%; height: 100%; max-height: 340px; object-fit: contain; display: block; margin: 0 auto;">
+              <source src="https://files.catbox.moe/b3q45y.mp4" type="video/mp4">
+              متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column;">
+          <div class="slide-badge" style="margin-bottom: 0.8rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px;"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            ميزة حصرية
+          </div>
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            محاكي المتاجر ثلاثي الأبعاد <span dir="ltr">(3D)</span>
+          </h3>
+          <p class="card-text" style="margin-bottom: 1.2rem;">منح المشتري تجربة التجول داخل المحل المصنعة افتراضياً ورؤية الأرفف والمنتجات وكأنه متواجد بنفسه.</p>
+          <!-- 3D STORE SIMULATION DEMO VIDEO -->
+          <div class="video-container" style="flex: 1; min-height: 280px; width: 100%; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border); background: #000; box-shadow: var(--shadow-sm); position: relative;">
+            <video controls loop playsinline style="width: 100%; height: 100%; max-height: 340px; object-fit: contain; display: block; margin: 0 auto;">
+              <source src="https://www.image2url.com/r2/default/videos/1787060262276-9bbc49fa-6d38-4948-875b-1a5a43aa5531.mp4" type="video/mp4">
+              متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 — POS System -->
+    <section class="slide" id="slide-7" data-title="نظام الكاشير POS">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v12"/></svg>
+        </div>
+        <h2 class="slide-title">نظام الكاشير المتكامل <span dir="ltr">(POS)</span> للتاجر</h2>
+      </div>
+      <div class="cards-grid grid-2">
+        <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </span>
+              إدارة المبيعات المباشرة
+            </h3>
+            <p class="card-text">نظام كاشير ميسر يعمل من أي أجهزة، يتيح للتاجر تسجيل المبيعات المباشرة في المحل وطباعة الفواتير بسرعة فائقة ودون تعقيد.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+              </span>
+              التزامن اللحظي للمخزون
+            </h3>
+            <p class="card-text">أي قطعة يتم بيعها من داخل المحل تُخصم فوراً من الرصيد المتاح على المنصة، مما يمنع نهائياً تعارض الطلبات الإلكترونية مع الواقع.</p>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <div class="media-image-wrapper" style="width: 100%; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--card-border);">
+            <img src="https://i.postimg.cc/yYwTL3Xh/pos.png" alt="نظام الكاشير POS للتاجر" style="display: block; width: 100%; height: auto; max-height: 380px; object-fit: contain;">
+          </div>
+        </div>
+      </div>
+      <div class="callout-banner" style="margin-top: 1.2rem;">
+        القيمة المضافة للتاجر: يحصل التاجر على نظام كاشير حديث مجاني أو بااشتراك رمزي، وفي المقابل يتحول محله تلقائياً إلى متجر إلكتروني نشط.
+      </div>
+    </section>
+
+    <!-- SLIDE 8 — Technical Readiness -->
+    <section class="slide" id="slide-8" data-title="الجاهزية التقنية">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+        </div>
+        <h2 class="slide-title">الجاهزية التقنية واستقرار المنظومة</h2>
+      </div>
+      <div class="cards-grid grid-3">
+        <div class="card">
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            الموثوقية والأمان
+          </h3>
+          <p class="card-text">تأسيس هندسة النظام وفق أفضل الممارسات لتحمل أعداد المتاجر والتوسع بدون الحاجة لإعادة بناء الكود.</p>
+        </div>
+        <div class="card accent-card">
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            التكامل السلس
+          </h3>
+          <p class="card-text">ربط محكم بين لوحة الإدارة، نظام الكاشير، تطبيق المشتري، وتطبيق المندوب لتنسيق الطلبات لحظة بلحظة.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            الكود والأنظمة
+          </h3>
+          <p class="card-text">التطبيقات والأنظمة الأربعة مبنية بالكامل وجاهزة للاستخدام <span dir="ltr">(Ready-to-Deploy)</span>، مع استقرار برمجي وبنية تحتية حديثة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 — Initial Proof & Launch Stage -->
+    <section class="slide" id="slide-9" data-title="الإثبات الأولي">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <h2 class="slide-title">الإثبات الأولي ومرحلة الانطلاق</h2>
+      </div>
+      <div class="slide-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </span>
+              مرحلة المشروع الحالية
+            </h3>
+            <p class="card-text">المشروع في مرحلة تشغيلية مبكرة جداً، حيث تم الانتهاء من كامل المجهود التقني وبناء النظام التأسيسي بنجاح.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              انعدام مخاطر التطوير
+            </h3>
+            <p class="card-text"><strong>25 متجر فعلي و800+ منتج</strong> مُدرجين ويعملون بالفعل على المنصة، المنظومة شغالّة تشغيلياً وليست مجرد فكرة أو نموذج أولي.</p>
+          </div>
+        </div>
+        <div class="slide-media" style="display: flex; justify-content: center; align-items: center;">
+          <img src="https://i.postimg.cc/rFzWXyFh/jmyʿ-almntjat.png" alt="جميع المنتجات والقطاعات على منصة محلك" style="display: block; max-width: 100%; height: auto; max-height: 500px; border-radius: var(--radius-md); box-shadow: 0 16px 40px -8px rgba(45, 35, 21, 0.2), 0 6px 16px rgba(27, 122, 75, 0.12); border: none;">
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 — Risks & Plan -->
+    <section class="slide" id="slide-10" data-title="وعينا بالتحديات وخطتنا">
+      <div class="section-header">
+        <div class="header-badge-icon warning">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h2 class="slide-title">وعينا بالتحديات وخطتنا</h2>
+      </div>
+      <div class="cards-grid grid-2">
+        <div class="card" style="border-top: 4px solid #D9534F;">
+          <h3 class="card-title" style="color: #D9534F;">
+            <span class="card-title-icon warning">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            التحدي الحالي
+          </h3>
+          <p class="card-text">يتركز جزء من الكتالوج الحالي على عدد محدود من كبار التجار، وهو أمر طبيعي في المرحلة التأسيسية لأي منصة تجارة محلية.</p>
+        </div>
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-3.05 11a22.35 22.35 0 0 1-3.95 2z"/></svg>
+            </span>
+            خطة المعالجة
+          </h3>
+          <p class="card-text">لدينا خطة تنويع واضحة تستهدف ضم تجار جدد عبر القطاعات المختلفة خلال الثلاثة أشهر القادمة، بما يضمن توزيعاً متوازناً للكتالوج ويقلل الاعتماد على أي تاجر بعينه.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 — Investment Opportunity -->
+    <section class="slide" id="slide-11" data-title="فرصة الاستثمار">
+      <div class="section-header">
+        <div class="header-badge-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2-2"/><path d="m18 10 1.5-1.5a1 1 0 0 0 0-1.4l-3.1-3.1a1 1 0 0 0-1.4 0L13.5 5.5"/><path d="M2.5 11.5l3.1-3.1a1 1 0 0 1 1.4 0l2.5 2.5"/><path d="m15 15-6 6a1 1 0 0 1-1.4 0l-4.3-4.3a1 1 0 0 1 0-1.4l6-6"/></svg>
+        </div>
+        <h2 class="slide-title">فرصة تملك حصة كاملة (10%)</h2>
+      </div>
+
+      <div class="offer-hero-box">
+        فرصة تملك حصة من مشروع تجاري قائم وشغال فعليًا، بعائد مرتبط مباشرة بنمو المنصة.
+      </div>
+
+      <div class="cards-grid" style="grid-template-columns: 1fr;">
+        <div class="card accent-card">
+          <h3 class="card-title">
+            <span class="card-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            لماذا الفرصة مناسبة الآن
+          </h3>
+          <ul class="bullet-list" style="margin-top: 0.5rem;">
+            <li class="bullet-item">
+              <span class="bullet-icon accent">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>المنصة جاهزة تشغيلياً 100% — دخول بدون مخاطر التأسيس</div>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-icon accent">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>خطة نمو واضحة ومحددة زمنياً (تنويع قاعدة التجار خلال 3 أشهر)</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 — Closing -->
+    <section class="slide" id="slide-12" data-title="خاتمة وتواصل">
+      <div class="closing-container">
+        <div class="closing-badge-icon" style="border-radius: 20px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2-2"/><path d="m18 10 1.5-1.5a1 1 0 0 0 0-1.4l-3.1-3.1a1 1 0 0 0-1.4 0L13.5 5.5"/><path d="M2.5 11.5l3.1-3.1a1 1 0 0 1 1.4 0l2.5 2.5"/><path d="m15 15-6 6a1 1 0 0 1-1.4 0l-4.3-4.3a1 1 0 0 1 0-1.4l6-6"/></svg>
+        </div>
+        <h2 class="slide-title" style="font-size: 3rem; margin-bottom: 1rem;">شكراً لوقتكم واهتمامكم</h2>
+        <p class="slide-subtitle" style="text-align: center; max-width: 750px;">جاهزون لعقد اجتماع لمناقشة التفاصيل والإجابة على كافة استفساراتكم حول مشروع محلك.</p>
+        
+        <div class="pill-button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Mahalak Platform | مشروع محلك
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Progress Line Above Navigation -->
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <!-- Bottom Interactive Navigation Bar -->
+  <nav class="bottom-nav">
+    <div class="slide-counter">
+      <span id="currentSlideNum">01</span> / <span id="totalSlideNum">12</span>
+    </div>
+
+    <div class="pagination-dots" id="dotsContainer">
+      <!-- Generated via JS -->
+    </div>
+
+    <div class="nav-controls">
+      <button class="btn-nav" id="nextBtn">
+        <span>التالي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="btn-nav" id="prevBtn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        <span>السابق</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div id="imageLightbox" class="lightbox-modal">
+    <button class="lightbox-close" id="lightboxClose" title="إغلاق (Esc)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="عرض الصورة مكبرة">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const currentSlideNumEl = document.getElementById('currentSlideNum');
+      const totalSlideNumEl = document.getElementById('totalSlideNum');
+      const headerSlideTitleEl = document.getElementById('headerSlideTitle');
+      const dotsContainer = document.getElementById('dotsContainer');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const nextBtn = document.getElementById('nextBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+      totalSlideNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+      // Build Pagination Dots
+      slides.forEach((slide, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (index === 0) dot.classList.add('active');
+        dot.title = slide.dataset.title || `شريحة ${index + 1}`;
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = document.querySelectorAll('.dot');
+
+      function updateSlideView(index) {
+        // Pause any playing videos when changing slides
+        document.querySelectorAll('video').forEach(vid => vid.pause());
+
+        slides.forEach((slide, i) => {
+          if (i === index) {
+            slide.classList.add('active');
+          } else {
+            slide.classList.remove('active');
+          }
+        });
+
+        // Update Dots
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+
+        // Update Counter
+        currentSlideNumEl.textContent = String(index + 1).padStart(2, '0');
+
+        // Update Header Title
+        const activeTitle = slides[index].dataset.title || '';
+        headerSlideTitleEl.textContent = activeTitle;
+
+        // Update Progress Bar
+        const progressPercent = ((index + 1) / totalSlides) * 100;
+        progressBarFill.style.width = `${progressPercent}%`;
+
+        // Update Navigation Buttons
+        nextBtn.disabled = (index === totalSlides - 1);
+        prevBtn.disabled = (index === 0);
+      }
+
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        currentIndex = index;
+        updateSlideView(currentIndex);
+      }
+
+      // Initialize slide view at index 0
+      updateSlideView(currentIndex);
+
+      // Next / Prev button triggers
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < totalSlides - 1) {
+          goToSlide(currentIndex + 1);
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          goToSlide(currentIndex - 1);
+        }
+      });
+
+      // Keyboard Controls (RTL calibrated: ArrowLeft -> Next slide, ArrowRight -> Prev slide)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+          e.preventDefault();
+          if (currentIndex > 0) goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+        }
+      });
+
+      // Touch Swipe Gestures
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, false);
+
+      document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, false);
+
+      function handleSwipe() {
+        const threshold = 50;
+        if (touchStartX - touchEndX > threshold) {
+          // Swipe Left -> Next Slide in RTL
+          if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+        } else if (touchEndX - touchStartX > threshold) {
+          // Swipe Right -> Previous Slide in RTL
+          if (currentIndex > 0) goToSlide(currentIndex - 1);
+        }
+      }
+
+      // Fullscreen Toggle
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(err => {
+            console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+          });
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      });
+
+      // Image Lightbox Functionality
+      const lightboxModal = document.getElementById('imageLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = alt || '';
+        lightboxModal.classList.add('active');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('active');
+      }
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal || e.target.classList.contains('lightbox-content')) {
+            closeLightbox();
+          }
+        });
+      }
+
+      // Automatically add zoom buttons to all presentation images & bind click
+      document.querySelectorAll('.slide img').forEach(img => {
+        img.style.cursor = 'pointer';
+        
+        const parent = img.parentElement;
+        if (parent && !parent.querySelector('.zoom-btn')) {
+          parent.style.position = 'relative';
+          
+          const zoomBtn = document.createElement('button');
+          zoomBtn.className = 'zoom-btn';
+          zoomBtn.title = 'تكبير الصورة بالكامل';
+          zoomBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`;
+          
+          zoomBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLightbox(img.src, img.alt);
+          });
+
+          parent.appendChild(zoomBtn);
+        }
+
+        img.addEventListener('click', () => {
+          openLightbox(img.src, img.alt);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightboxModal && lightboxModal.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
